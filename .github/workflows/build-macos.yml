@@ -1,0 +1,67 @@
+name: Build & Release macOS (AU / VST3 / Standalone)
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Ninja
+        run: brew install ninja
+
+      - name: Clone JUCE 8.0.6
+        run: git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git third_party/JUCE
+
+      - name: Configure CMake
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Standalone, AU, VST3
+        run: cmake --build build --config Release --target SayrKinetix_Standalone SayrKinetix_AU SayrKinetix_VST3 -j 4
+
+      - name: Ad-hoc codesign & verify
+        run: |
+          codesign --force --deep --sign - "build/SayrKinetix_artefacts/Release/Standalone/Sayr Kinetix.app"
+          codesign --force --deep --sign - "build/SayrKinetix_artefacts/Release/AU/Sayr Kinetix.component"
+          codesign --force --deep --sign - "build/SayrKinetix_artefacts/Release/VST3/Sayr Kinetix.vst3"
+          codesign --verify --deep --strict "build/SayrKinetix_artefacts/Release/Standalone/Sayr Kinetix.app"
+          codesign --verify --deep --strict "build/SayrKinetix_artefacts/Release/AU/Sayr Kinetix.component"
+          codesign --verify --deep --strict "build/SayrKinetix_artefacts/Release/VST3/Sayr Kinetix.vst3"
+
+      - name: Package Release ZIP
+        run: |
+          VERSION="${GITHUB_REF_NAME:-v1.0.0}"
+          STAGE="dist/Sayr-Kinetix-${VERSION}-macOS-arm64"
+          mkdir -p "$STAGE"
+          cp -R "build/SayrKinetix_artefacts/Release/Standalone/Sayr Kinetix.app" "$STAGE/"
+          cp -R "build/SayrKinetix_artefacts/Release/AU/Sayr Kinetix.component" "$STAGE/"
+          cp -R "build/SayrKinetix_artefacts/Release/VST3/Sayr Kinetix.vst3" "$STAGE/"
+          cp scripts/install-macos.command "$STAGE/Instalar-Sayr-Kinetix.command"
+          chmod +x "$STAGE/Instalar-Sayr-Kinetix.command"
+          cp README.md "$STAGE/LEIA-ME.md"
+          (cd dist && zip -r -y "Sayr-Kinetix-${VERSION}-macOS-arm64.zip" "Sayr-Kinetix-${VERSION}-macOS-arm64")
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sayr-Kinetix-macOS-arm64
+          path: dist/*.zip
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

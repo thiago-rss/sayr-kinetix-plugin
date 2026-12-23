@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-paper="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sayr Kinetix — Prancha III · Três Corpos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Palco Abstrato Full-Bleed ocupando 100% da janela -->
+  <canvas id="kinetix-canvas"></canvas>
+
+  <!-- Camada Escultórica Assimétrica Flutuante -->
+  <div class="hud-layer" id="hud-layer">
+    <header class="float-brand slab">
+      <div class="brand-sigil" aria-hidden="true">
+        <svg viewBox="0 0 34 34">
+          <path d="M5,22 Q17,4 30,15" fill="none" stroke="currentColor" stroke-opacity="0.42" stroke-width="0.9"/>
+          <circle cx="12" cy="16" r="4.2" fill="var(--accent)"/>
+          <circle cx="22.5" cy="13.5" r="2.8" fill="var(--vermilion)"/>
+          <circle cx="18" cy="23" r="2.3" fill="var(--verdigris)"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <span class="kicker">SAYR AUDIO LABS · PRANCHA III</span>
+        <div class="brand-row">
+          <span class="title">Sayr Kinetix</span>
+          <span id="status-pill" class="pill">Ativo</span>
+          <span id="era-pill" class="pill pill-era">Era Estável</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="float-actions slab">
+      <button id="btn-run" type="button" class="btn-primary btn-ico">
+        <svg viewBox="0 0 14 14"><rect x="3" y="2.5" width="2.6" height="9" fill="currentColor"/><rect x="8.4" y="2.5" width="2.6" height="9" fill="currentColor"/></svg>
+        <span>Pausar</span>
+      </button>
+      <button id="btn-excite" type="button" class="btn-accent btn-ico">
+        <svg viewBox="0 0 14 14"><path d="M7 1.5 L8.3 5.5 L12.5 7 L8.3 8.5 L7 12.5 L5.7 8.5 L1.5 7 L5.7 5.5 Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span>Excitar</span>
+      </button>
+      <button id="btn-impulse" type="button" class="btn-ico">
+        <svg viewBox="0 0 14 14"><path d="M1.5 7 H4.5 L6 3 L8.2 11 L9.8 7 H12.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Impulso</span>
+      </button>
+      <button id="btn-auto" type="button" class="btn-ico">
+        <svg viewBox="0 0 14 14"><path d="M3.5 9.5 C1.5 9.5 1.5 4.5 3.8 4.5 C6 4.5 8 9.5 10.2 9.5 C12.5 9.5 12.5 4.5 10.5 4.5 C8.3 4.5 6.3 9.5 3.5 9.5 Z" fill="none" stroke="currentColor" stroke-width="1.15"/></svg>
+        <span>Auto</span>
+      </button>
+      <button id="btn-reset" type="button" class="btn-ico" title="Reiniciar corpos">
+        <svg viewBox="0 0 14 14"><path d="M11 7 A4 4 0 1 1 9.8 4.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M9.8 2.2 V4.5 H7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span>Reset</span>
+      </button>
+      <button id="btn-panic" type="button" class="btn-danger btn-ico" title="Silenciar todas as vozes">
+        <svg viewBox="0 0 14 14"><path d="M3.5 3.5 L10.5 10.5 M10.5 3.5 L3.5 10.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <span>Panic</span>
+      </button>
+      <button id="btn-paper" type="button" class="btn-ico" title="Alternar Cianótipo Escuro / Calcário Claro">
+        <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M7 2.5 A4.5 4.5 0 0 1 7 11.5 Z" fill="currentColor"/></svg>
+        <span>Papel</span>
+      </button>
+      <button id="btn-hud-toggle" type="button" class="btn-ico" title="Recolher ou expandir painéis">
+        <svg viewBox="0 0 14 14"><path d="M2 5 V2 H5 M9 2 H12 V5 M12 9 V12 H9 M5 12 H2 V9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        <span>Tela</span>
+      </button>
+    </div>
+
+    <!-- Lâmina Esquerda Assimétrica: Matéria, Harmonia & Corpos -->
+    <aside class="float-left slab collapsible">
+      <div class="slab-title">I · Matéria &amp; Corpos</div>
+
+      <div class="chip-grid-2" id="layer-group">
+        <button type="button" data-layer="pendulum" class="is-active btn-ico">
+          <svg viewBox="0 0 14 14"><line x1="7" y1="2" x2="10" y2="9.5" stroke="currentColor" stroke-width="1.15"/><circle cx="7" cy="2" r="1.2" fill="currentColor"/><circle cx="10" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.15"/></svg>
+          <span>Pêndulo</span>
+        </button>
+        <button type="button" data-layer="orbit" class="btn-ico">
+          <svg viewBox="0 0 14 14"><ellipse cx="7" cy="7" rx="5.2" ry="2.6" transform="rotate(-24 7 7)" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg>
+          <span>Órbita</span>
+        </button>
+        <button type="button" data-layer="particles" class="btn-ico">
+          <svg viewBox="0 0 14 14"><circle cx="4" cy="4.5" r="1.5" fill="currentColor"/><circle cx="10" cy="5.5" r="1.2" fill="currentColor"/><circle cx="6.8" cy="10.2" r="1.6" fill="currentColor"/></svg>
+          <span>Partículas</span>
+        </button>
+        <button type="button" id="btn-all-layers" class="btn-ico">
+          <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.05"/><circle cx="7" cy="7" r="2.1" fill="none" stroke="currentColor" stroke-width="1.05"/></svg>
+          <span>Todos</span>
+        </button>
+      </div>
+
+      <div class="sub-label">Motor Sonoro</div>
+      <div class="chip-row" id="engine-group">
+        <button type="button" data-engine="0" class="is-active btn-ico">
+          <svg viewBox="0 0 14 14"><path d="M1.5 7 Q4.2 2.5 7 7 T12.5 7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span>Corda</span>
+        </button>
+        <button type="button" data-engine="1" class="btn-ico">
+          <svg viewBox="0 0 14 14"><path d="M1.5 7 L3.5 3 L5.5 11 L7.5 2.5 L9.5 11.5 L11.5 5 L12.5 7" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/></svg>
+          <span>FM</span>
+        </button>
+        <button type="button" data-engine="2" class="btn-ico">
+          <svg viewBox="0 0 14 14"><path d="M2 9 C4 5 10 5 12 9 M3 11 C5 8 9 8 11 11" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+          <span>Pad</span>
+        </button>
+      </div>
+
+      <div class="select-stack">
+        <select id="sel-scale" aria-label="Escala">
+          <option value="0">Pentatônica</option>
+          <option value="1">Cromática</option>
+          <option value="2">Dórica</option>
+          <option value="3" selected>24-TET (3ª/7ª neutras)</option>
+          <option value="4">24-TET (2ª neutra)</option>
+          <option value="5">24-TET (2ª aum.)</option>
+          <option value="6">24-TET (4ª dim.)</option>
+        </select>
+        <div class="select-row">
+          <select id="sel-root" aria-label="Fundamental">
+            <option value="36">C2</option>
+            <option value="45">A2</option>
+            <option value="48" selected>C3</option>
+            <option value="50">D3</option>
+            <option value="52">E3</option>
+          </select>
+          <select id="sel-preset" aria-label="12 Artefatos Físicos">
+            <option value="">12 Artefatos…</option>
+            <option value="pendulum-microtonal">I. Pêndulo 24-TET</option>
+            <option value="orbit-drone">II. Órbita Drone</option>
+            <option value="particles-percussive">III. Colisões</option>
+            <option value="vortex-hijaz">IV. Vórtice 2ª Aum.</option>
+            <option value="hybrid-collider">V. Colisor 3 Camadas</option>
+            <option value="zero-g-crystal">VI. Gravidade Zero</option>
+            <option value="double-whip">VII. Chicote 5 Elos</option>
+            <option value="nebula-pad">VIII. Nebulosa Pad</option>
+            <option value="saba-attractor">IX. Atrator 4ª Dim.</option>
+            <option value="binary-storm">X. Tempestade Binária</option>
+            <option value="bayati-pendula">XI. Pêndulos 2ª Neutra</option>
+            <option value="cosmic-clockwork">XII. Relojoaria</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sub-label">Portais Tonais</div>
+      <div class="zone-bar">
+        <button id="btn-zone-dec" type="button" class="btn-step" title="Remover zona">−</button>
+        <button id="btn-zone-edit" type="button" class="btn-ico btn-zone-main">
+          <svg viewBox="0 0 14 14"><path d="M7 2 C10.2 2.2 12 4.5 11.6 7.4 C11.2 10.3 8.8 12.1 5.9 11.7 C3 11.3 1.8 8.8 2.4 5.9 C3 3 4.8 1.9 7 2 Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span>Zonas: <strong id="val-zones">3</strong></span>
+        </button>
+        <button id="btn-zone-inc" type="button" class="btn-step" title="Adicionar zona">+</button>
+        <button id="btn-zone-clear" type="button" class="btn-step" title="Limpar zonas">
+          <svg viewBox="0 0 14 14"><path d="M4 4 L10 10 M10 4 L4 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="sub-label">Campos de Força</div>
+      <div class="btn-grid">
+        <button id="btn-ff-attractor" type="button" class="btn-ico">
+          <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="1.6" fill="currentColor"/><path d="M2 7 H4.5 M9.5 7 H12 M7 2 V4.5 M7 9.5 V12" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+          <span>Atrator</span>
+        </button>
+        <button id="btn-ff-repulsor" type="button" class="btn-ico">
+          <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.15"/><path d="M2.5 2.5 L4.5 4.5 M11.5 2.5 L9.5 4.5 M2.5 11.5 L4.5 9.5 M11.5 11.5 L9.5 9.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+          <span>Repulsor</span>
+        </button>
+        <button id="btn-ff-vortex" type="button" class="btn-ico">
+          <svg viewBox="0 0 14 14"><path d="M7 7 C7 5.5 8.8 5.2 9.4 6.5 C10.2 8.2 8.5 10.5 6.4 10.2 C3.8 9.8 2.6 6.8 3.8 4.4 C5 2 8.6 1.6 11 3.4" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+          <span>Vórtice</span>
+        </button>
+        <button id="btn-ff-clear" type="button" class="btn-ico">
+          <svg viewBox="0 0 14 14"><path d="M4 4 L10 10 M10 4 L4 10" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+          <span>Limpar</span>
+        </button>
+      </div>
+
+      <div class="sub-label">População</div>
+      <div class="pop-grid">
+        <label class="pop-item"><span>Pêndulos</span><strong id="val-pend-count">1</strong><input id="rng-pend-count" type="range" min="1" max="4" step="1" value="1" /></label>
+        <label class="pop-item"><span>Elos</span><strong id="val-pend-links">2</strong><input id="rng-pend-links" type="range" min="2" max="5" step="1" value="2" /></label>
+        <label class="pop-item"><span>Órbitas</span><strong id="val-orbit-count">3</strong><input id="rng-orbit-count" type="range" min="1" max="8" step="1" value="3" /></label>
+        <label class="pop-item"><span>Partículas</span><strong id="val-part-count">6</strong><input id="rng-part-count" type="range" min="2" max="24" step="1" value="6" /></label>
+      </div>
+
+      <div class="btn-grid-3">
+        <button type="button" class="recipe-chip" data-preset="pendulum-microtonal">24-TET</button>
+        <button type="button" class="recipe-chip" data-preset="orbit-drone">Drone</button>
+        <button type="button" class="recipe-chip" data-preset="particles-percussive">Colisões</button>
+      </div>
+    </aside>
+
+    <!-- Lâmina Direita Assimétrica: Gravidade & Síntese -->
+    <aside class="float-right slab collapsible">
+      <div class="slab-title">II · Gravidade</div>
+      <div class="knob-cluster" id="knobs-physics"></div>
+
+      <div class="slab-title slab-title-2">III · Síntese Etérea</div>
+      <div class="knob-cluster" id="knobs-synth"></div>
+    </aside>
+
+    <!-- Telemetria discreta flutuante -->
+    <footer class="float-footer">
+      <span id="hud-hint">Arraste corpos na tela · Ative "Zonas" para desenhar portais tonais</span>
+      <span id="hud-telemetry">Vozes: 0 · 261.6 Hz</span>
+    </footer>
+  </div>
+
+  <script src="physics-engine.js"></script>
+  <script src="kinetix-canvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
